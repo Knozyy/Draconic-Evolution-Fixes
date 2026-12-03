@@ -34,13 +34,9 @@ drops = ["draconicevolution:dragon_heart;1;1.0"]
 
 ## Building
 
-Java 17. The Draconic Evolution, Brandon's Core and CodeChickenLib jars are compile-only and not included in this repository: put these files (from CurseForge) into `libs/` first:
+Java 17. Draconic Evolution, Brandon's Core and CodeChickenLib are compile-only dependencies, downloaded from CurseForge through [CurseMaven](https://www.cursemaven.com/).
 
-- `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`
-- `BrandonsCore-1.20.1-3.2.1.302-universal.jar`
-- `CodeChickenLib-1.20.1-4.4.0.528-universal.jar`
-
-Then run `./gradlew build`. The jar is in `build/libs/`. Those jars are SRG-named, so every mixin uses `remap = false` and SRG method names.
+Run `./gradlew build`. The jar is in `build/libs/`. Those jars are SRG-named, so every mixin uses `remap = false` and SRG method names.
 
 ## License
 

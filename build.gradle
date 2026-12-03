@@ -18,6 +18,13 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+repositories {
+    maven {
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
 minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
@@ -25,13 +32,11 @@ minecraft {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
 
-    // Compile-only, not shipped and not committed: put these jars (from CurseForge) into libs/ (see README).
+    // Compile-only, not shipped. Same universal jars as on CurseForge, via CurseMaven (curse.maven:<slug>-<projectId>:<fileId>).
     // These jars are SRG-named, which is why every mixin uses remap = false and SRG method names.
-    compileOnly files(
-            'libs/Draconic-Evolution-1.20.1-3.1.2.621-universal.jar',
-            'libs/BrandonsCore-1.20.1-3.2.1.302-universal.jar',
-            'libs/CodeChickenLib-1.20.1-4.4.0.528-universal.jar'
-    )
+    compileOnly 'curse.maven:draconic-evolution-223565:6793843'   // Draconic Evolution 1.20.1-3.1.2.621
+    compileOnly 'curse.maven:brandons-core-231382:5422013'        // Brandon's Core 1.20.1-3.2.1.302
+    compileOnly 'curse.maven:codechicken-lib-1-8-242818:8491810'  // CodeChickenLib 1.20.1-4.4.0.528
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
