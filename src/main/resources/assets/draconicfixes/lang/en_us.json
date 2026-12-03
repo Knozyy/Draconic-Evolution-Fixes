@@ -1,0 +1,10 @@
+{
+  "block.draconicfixes.chaos_altar": "Chaos Altar",
+  "message.draconicfixes.altar.disabled": "The Chaos Altar is disabled on this server.",
+  "message.draconicfixes.altar.not_island": "The Chaos Altar only works on a chaos island in the End.",
+  "message.draconicfixes.altar.awake": "The Chaos Guardian is already awake here.",
+  "message.draconicfixes.altar.crystal_present": "Break the Chaos Crystal first to get its Chaos Shards.",
+  "message.draconicfixes.altar.misconfigured": "The Chaos Altar's cost item is misconfigured (check draconicfixes-server.toml).",
+  "message.draconicfixes.altar.cost": "The Chaos Altar requires %1$s × %2$s.",
+  "message.draconicfixes.altar.success": "The Chaos Guardian stirs… go to the center of the island."
+}

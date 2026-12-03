@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "draconicfixes:block/chaos_altar_plinth",
+    "top": "draconicfixes:block/chaos_altar_top",
+    "side": "draconicfixes:block/chaos_altar_side",
+    "base": "draconicfixes:block/chaos_altar_base",
+    "plinth": "draconicfixes:block/chaos_altar_plinth"
+  },
+  "elements": [
+    {
+      "__comment": "plinth",
+      "from": [0, 0, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#plinth", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#plinth" },
+        "north": { "uv": [0, 12, 16, 16], "texture": "#base", "cullface": "north" },
+        "south": { "uv": [0, 12, 16, 16], "texture": "#base", "cullface": "south" },
+        "west":  { "uv": [0, 12, 16, 16], "texture": "#base", "cullface": "west" },
+        "east":  { "uv": [0, 12, 16, 16], "texture": "#base", "cullface": "east" }
+      }
+    },
+    {
+      "__comment": "body",
+      "from": [3, 4, 3],
+      "to": [13, 12, 13],
+      "faces": {
+        "north": { "uv": [3, 4, 13, 12], "texture": "#side" },
+        "south": { "uv": [3, 4, 13, 12], "texture": "#side" },
+        "west":  { "uv": [3, 4, 13, 12], "texture": "#side" },
+        "east":  { "uv": [3, 4, 13, 12], "texture": "#side" }
+      }
+    },
+    {
+      "__comment": "top slab; its upper face glows like the Chaos Crystal",
+      "from": [1, 12, 1],
+      "to": [15, 16, 15],
+      "faces": {
+        "down":  { "uv": [1, 1, 15, 15], "texture": "#plinth" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#top", "cullface": "up",
+                   "forge_data": { "block_light": 15, "sky_light": 15 } },
+        "north": { "uv": [1, 0, 15, 4], "texture": "#base" },
+        "south": { "uv": [1, 0, 15, 4], "texture": "#base" },
+        "west":  { "uv": [1, 0, 15, 4], "texture": "#base" },
+        "east":  { "uv": [1, 0, 15, 4], "texture": "#base" }
+      }
+    }
+  ]
+}

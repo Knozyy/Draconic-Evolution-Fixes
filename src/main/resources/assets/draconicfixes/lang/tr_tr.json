@@ -1,0 +1,10 @@
+{
+  "block.draconicfixes.chaos_altar": "Kaos Sunağı",
+  "message.draconicfixes.altar.disabled": "Kaos Sunağı bu sunucuda kapalı.",
+  "message.draconicfixes.altar.not_island": "Kaos Sunağı yalnızca End'deki bir kaos adasında çalışır.",
+  "message.draconicfixes.altar.awake": "Kaos Muhafızı burada zaten uyanık.",
+  "message.draconicfixes.altar.crystal_present": "Önce Kaos Kristali'ni kır ve Kaos Parçalarını al.",
+  "message.draconicfixes.altar.misconfigured": "Kaos Sunağı'nın bedel eşyası hatalı ayarlanmış (draconicfixes-server.toml dosyasına bak).",
+  "message.draconicfixes.altar.cost": "Kaos Sunağı %1$s × %2$s istiyor.",
+  "message.draconicfixes.altar.success": "Kaos Muhafızı kıpırdanıyor… adanın merkezine git."
+}

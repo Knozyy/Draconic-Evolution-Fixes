@@ -1,0 +1,58 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+group = 'com.knozyy'
+version = "1.20.1-${mod_version}"
+
+java {
+    archivesBaseName = 'draconicfixes'
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+
+    // Compile-only, not shipped and not committed: put these jars (from CurseForge) into libs/ (see README).
+    // These jars are SRG-named, which is why every mixin uses remap = false and SRG method names.
+    compileOnly files(
+            'libs/Draconic-Evolution-1.20.1-3.1.2.621-universal.jar',
+            'libs/BrandonsCore-1.20.1-3.2.1.302-universal.jar',
+            'libs/CodeChickenLib-1.20.1-4.4.0.528-universal.jar'
+    )
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : "draconicfixes",
+                "Specification-Vendor"    : "Knozyy",
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : "Knozyy",
+                "MixinConfigs"            : "draconicfixes.mixins.json"
+        ])
+    }
+}
+
+jar.finalizedBy('reobfJar')
