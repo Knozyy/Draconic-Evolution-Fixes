@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.Optional;
 import net.minecraft.world.level.block.Block;
@@ -60,14 +60,17 @@ public class ChaosAltarBlock extends Block {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        // Called for the main hand first (also when it is empty); consuming here means the off hand is never asked,
+        // which is how 1.20.1's use() behaved. The cost may still be paid from the off hand (see AltarRules).
         if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         }
 
         Optional<BlockPos> origin = IslandLocator.findOrigin(level, pos);
         ResourceLocation costId = ResourceLocation.tryParse(DraconicFixesConfig.ALTAR_COST_ITEM.get());
-        Item costItem = costId == null ? null : ForgeRegistries.ITEMS.getValue(costId);
+        Item costItem = costId == null ? null : BuiltInRegistries.ITEM.getOptional(costId).orElse(null);
         boolean costValid = costItem != null && costItem != Items.AIR;
         int costCount = DraconicFixesConfig.ALTAR_COST_COUNT.get();
         ItemStack mainHand = player.getMainHandItem();
@@ -102,7 +105,7 @@ public class ChaosAltarBlock extends Block {
                 message(player, "success");
             }
         }
-        return InteractionResult.CONSUME;
+        return ItemInteractionResult.CONSUME;
     }
 
     private static void message(Player player, String key, Object... args) {

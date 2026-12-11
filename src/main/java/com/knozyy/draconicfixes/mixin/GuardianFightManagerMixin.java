@@ -7,6 +7,7 @@ import com.knozyy.draconicfixes.altar.GuardianDrops;
 import com.knozyy.draconicfixes.config.DraconicFixesConfig;
 import com.knozyy.draconicfixes.registry.ModContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,7 +35,7 @@ public abstract class GuardianFightManagerMixin {
      * the same spot. The default config is just that Dragon Heart, so nothing changes unless the list is edited.
      */
     @Redirect(method = "processDragonDeath", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;m_7967_(Lnet/minecraft/world/entity/Entity;)Z"))
+            target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean draconicfixes$configuredDrops(Level level, Entity heart) {
         if (!(heart instanceof ItemEntity template)) {
             return level.addFreshEntity(heart);
@@ -46,14 +46,15 @@ public abstract class GuardianFightManagerMixin {
             if (entry == null) {
                 continue; // the config validator already removes these; just in case
             }
-            Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(entry.itemId()));
+            ResourceLocation itemId = ResourceLocation.tryParse(entry.itemId());
+            Item item = itemId == null ? null : BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
             if (item == null || item == Items.AIR) {
                 LoggerFactory.getLogger("draconicfixes").warn("[draconicfixes] guardianDrops: unknown item '{}', skipped", entry.itemId());
                 continue;
             }
             int count = GuardianDrops.roll(entry, random);
             while (count > 0) {
-                ItemStack stack = new ItemStack(item, Math.min(count, item.getMaxStackSize()));
+                ItemStack stack = new ItemStack(item, Math.min(count, item.getDefaultMaxStackSize()));
                 count -= stack.getCount();
                 draconicfixes$spawnFloating(level, template, stack);
             }

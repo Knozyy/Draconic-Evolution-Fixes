@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Build
         run: |
@@ -44,13 +44,13 @@ jobs:
           curseforge-id: 1849136
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/draconicfixes-*.jar
-          name: Draconic Evolution Fixes ${{ steps.meta.outputs.version }} (1.20.1 Forge)
-          version: 1.20.1-${{ steps.meta.outputs.version }}
+          name: Draconic Evolution Fixes ${{ steps.meta.outputs.version }} (1.21.1 NeoForge)
+          version: 1.21.1-${{ steps.meta.outputs.version }}
           version-type: ${{ github.event_name == 'release' && (github.event.release.prerelease && 'beta' || 'release') || inputs.version-type }}
           changelog: ${{ steps.meta.outputs.changelog }}
-          loaders: forge
-          game-versions: 1.20.1
-          java: 17
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
           dependencies: |
             draconic-evolution(required)
             brandons-core(required)

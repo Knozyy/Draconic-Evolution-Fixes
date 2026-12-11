@@ -1,51 +1,54 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
+loaderVersion = "[1,)"
 license = "MIT"
+issueTrackerURL = "https://github.com/Knozyy/Draconic-Evolution-Fixes/issues"
 
 [[mods]]
 modId = "draconicfixes"
 version = "${file.jarVersion}"
 displayName = "Draconic Evolution Fixes"
+displayURL = "https://github.com/Knozyy/Draconic-Evolution-Fixes"
 logoFile = "draconicfixes.png"
 logoBlur = false
 authors = "Knozyy"
 description = '''
-Unofficial fixes and a small feature for Draconic Evolution 1.20.1 (not affiliated with the Draconic Evolution team).
-Crash and bug fixes (mixins, several are backports of upstream 1.21 fixes):
-- Chaos Crystal: no crash when it, or its top/bottom part, is broken, looked at or pathed into; only one crystal is drawn.
+Unofficial fixes and a small feature for Draconic Evolution 1.21.1 (not affiliated with the Draconic Evolution team).
+Crash and bug fixes (mixins):
+- Chaos Crystal: a crystal placed during play is synced to clients, so only one crystal is drawn and its parts can be broken.
 - Brandon's Core: no "process is null" client crash in singleplayer (teleports, Dislocators).
-- Insta-kill damage (Mob Grinder, Chaos Guardian beam, /kill) uses MAX_VALUE/100, so heavily modded damage pipelines don't leave mobs half-dead.
 - Guardian Crystals no longer crash when another mod saves them client-side.
-- Modular items without a module host no longer crash the player tick.
 Chaos Altar: when the Chaos Guardian dies, an unbreakable altar appears above the arena. Break the Chaos Crystal for its shards,
 then right-click the altar with the configured cost (default 4 End Crystals) to bring back the crystal and the Guardian.
 The Guardian's drops (item, count, chance) are configurable. Config: config/draconicfixes-common.toml
 '''
 
+[[mixins]]
+config = "draconicfixes.mixins.json"
+
 [[dependencies.draconicfixes]]
-modId = "forge"
-mandatory = true
-versionRange = "[47,)"
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.draconicfixes]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[1.20.1,1.20.2)"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.draconicfixes]]
 modId = "draconicevolution"
-mandatory = true
-versionRange = "[3.1.2,3.2)"
+type = "required"
+versionRange = "[3.1.4,3.2)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.draconicfixes]]
 modId = "brandonscore"
-mandatory = true
+type = "required"
 versionRange = "[3.2.1,3.3)"
 ordering = "AFTER"
 side = "BOTH"

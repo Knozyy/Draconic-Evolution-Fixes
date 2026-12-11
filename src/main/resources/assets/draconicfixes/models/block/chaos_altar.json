@@ -39,7 +39,7 @@
       "faces": {
         "down":  { "uv": [1, 1, 15, 15], "texture": "#plinth" },
         "up":    { "uv": [1, 1, 15, 15], "texture": "#top", "cullface": "up",
-                   "forge_data": { "block_light": 15, "sky_light": 15 } },
+                   "neoforge_data": { "block_light": 15, "sky_light": 15 } },
         "north": { "uv": [1, 0, 15, 4], "texture": "#base" },
         "south": { "uv": [1, 0, 15, 4], "texture": "#base" },
         "west":  { "uv": [1, 0, 15, 4], "texture": "#base" },

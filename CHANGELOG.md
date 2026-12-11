@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (NeoForge 1.21.1)
+- First build for Minecraft 1.21.1 / NeoForge, with everything from the 1.20.1 build up to 1.3.0:
+  the Chaos Altar, configurable Chaos Guardian drops, the Chaos Crystal client sync, the Brandon's Core
+  "process is null" fix and the Guardian Crystal client save fix.
+- Needs Draconic Evolution 3.1.4+ and Brandon's Core 3.2.1+ for 1.21.1.
+- Not included because Draconic Evolution 1.21.1 already fixes them itself: the Chaos Crystal shape crash,
+  the MAX_VALUE/100 insta-kill damage and modular items without a module host.
+
 ## 1.3.0
 - The config is now one file for the whole instance or server: `config/draconicfixes-common.toml`. The old per-world `serverconfig/draconicfixes-server.toml` is no longer read.
 - Configurable Chaos Guardian drops: `[guardianDrops] drops = ["item;count;chance", ...]`, count is a number or a range (`2-5`), chance 0.0–1.0 per entry. The default is the Dragon Heart, same as Draconic Evolution.

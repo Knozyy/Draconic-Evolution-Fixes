@@ -1,7 +1,7 @@
 package com.knozyy.draconicfixes.config;
 
 import com.knozyy.draconicfixes.altar.GuardianDrops;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
@@ -11,14 +11,14 @@ import java.util.List;
  */
 public final class DraconicFixesConfig {
 
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue ALTAR_ENABLED;
-    public static final ForgeConfigSpec.ConfigValue<String> ALTAR_COST_ITEM;
-    public static final ForgeConfigSpec.IntValue ALTAR_COST_COUNT;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> GUARDIAN_DROPS;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue ALTAR_ENABLED;
+    public static final ModConfigSpec.ConfigValue<String> ALTAR_COST_ITEM;
+    public static final ModConfigSpec.IntValue ALTAR_COST_COUNT;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> GUARDIAN_DROPS;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("chaosAltar");
         ALTAR_ENABLED = builder
                 .comment("Enables the Chaos Altar: it appears when the Chaos Guardian dies and can respawn the island's",
@@ -42,6 +42,7 @@ public final class DraconicFixesConfig {
                         "Example: [\"draconicevolution:dragon_heart;1;1.0\", \"draconicevolution:chaos_shard;2-5;0.5\", \"minecraft:nether_star;1;0.1\"]",
                         "Remove the dragon_heart entry to stop the heart from dropping. Unknown items are skipped (see the log).")
                 .defineListAllowEmpty(List.of("drops"), () -> List.of("draconicevolution:dragon_heart;1;1.0"),
+                        () -> "draconicevolution:dragon_heart;1;1.0",
                         entry -> entry instanceof String text && GuardianDrops.parse(text) != null);
         builder.pop();
         SPEC = builder.build();
