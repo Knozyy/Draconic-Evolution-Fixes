@@ -8,6 +8,7 @@
     "GuardianCrystalEntityMixin",
     "GuardianFightManagerMixin",
     "LaserBeamPhaseMixin",
+    "LootEventHandlerMixin",
     "ModularArmorEventHandlerMixin",
     "TileChaosCrystalMixin",
     "TileGrinderMixin"

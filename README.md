@@ -8,6 +8,7 @@ See [CHANGELOG.md](CHANGELOG.md) for everything it changes.
 ## Features
 
 - **Crash fixes:** Chaos Crystal shape crashes, doubled Chaos Crystal rendering, Brandon's Core "process is null" in singleplayer, Guardian Crystal client save, modular items without a module host.
+- **Less lag from mob farms:** the dead dragon list is only checked for Ender Dragons and no longer grows forever; dragon dust drops as stacks.
 - **Insta-kill damage** uses `MAX_VALUE / 100` (upstream 1.21 backport).
 - **Chaos Altar:** appears when the Chaos Guardian dies. Break the Chaos Crystal for its shards, then pay the altar (default 4 End Crystals) to respawn the crystal and the Guardian. Not craftable; it disappears after use.
 - **Configurable Guardian drops:** `"item;count;chance"` entries.

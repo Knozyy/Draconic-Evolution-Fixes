@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+- Performance: Draconic Evolution searched its list of dead Ender Dragons for every mob that dropped loot (Woot, Mob Crusher and other mob farms included). Only Ender Dragons are checked now.
+- That list never got cleared and slowed down with every dragon killed. It is now a hash set that remembers the last 8192 dragons.
+- Draconium Dust from the Ender Dragon and the Chaos Guardian drops as full stacks instead of one item entity per dust. The amount is unchanged.
+
 ## 1.3.0
 - The config is now one file for the whole instance or server: `config/draconicfixes-common.toml`. The old per-world `serverconfig/draconicfixes-server.toml` is no longer read.
 - Configurable Chaos Guardian drops: `[guardianDrops] drops = ["item;count;chance", ...]`, count is a number or a range (`2-5`), chance 0.0–1.0 per entry. The default is the Dragon Heart, same as Draconic Evolution.
