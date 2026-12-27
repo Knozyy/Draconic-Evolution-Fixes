@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (NeoForge 1.21.1)
+- Performance: Draconic Evolution searched its list of dead Ender Dragons for every mob that dropped loot (mob farms included). Only Ender Dragons are checked now.
+- That list never got cleared and slowed down with every dragon killed. It is now a hash set that remembers the last 8192 dragons.
+- Draconium Dust from the Ender Dragon and the Chaos Guardian drops as full stacks instead of one item entity per dust. The amount is unchanged.
+
 ## 1.3.0 (NeoForge 1.21.1)
 - First build for Minecraft 1.21.1 / NeoForge, with everything from the 1.20.1 build up to 1.3.0:
   the Chaos Altar, configurable Chaos Guardian drops, the Chaos Crystal client sync, the Brandon's Core

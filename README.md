@@ -9,6 +9,7 @@ See [CHANGELOG.md](CHANGELOG.md) for everything it changes.
 
 - **Crash fixes:** doubled Chaos Crystal rendering / unbreakable crystal parts (client sync), Brandon's Core "process is null" in singleplayer, Guardian Crystal client save.
   (Draconic Evolution 1.21.1 already fixes the Chaos Crystal shape crash, the insta-kill damage and modular items without a module host, so the 1.20.1 build's patches for those are not needed here.)
+- **Less lag from mob farms:** the dead dragon list is only checked for Ender Dragons and no longer grows forever; dragon dust drops as stacks.
 - **Chaos Altar:** appears when the Chaos Guardian dies. Break the Chaos Crystal for its shards, then pay the altar (default 4 End Crystals) to respawn the crystal and the Guardian. Not craftable; it disappears after use.
 - **Configurable Guardian drops:** `"item;count;chance"` entries.
 
